@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Database error</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<main><div class="card">
+  <h1>Could not talk to SQL Server</h1>
+  <p>Check that SQL Server is running, that you executed <code>Gym_create.sql</code> then <code>Gym_insert.sql</code>,
+     and set <code>GYM_SERVER</code> if your server name is different.</p>
+  <pre>{{ error }}</pre>
+</div></main>

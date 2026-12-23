@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+{% for r in reports %}
+<div class="card scroll">
+  <h2>{{ loop.index }}. {{ r.title }}</h2>
+  <details><summary>Show SQL</summary><pre>{{ r.sql }}</pre></details>
+  {% if r.error %}<div class="flash error">{{ r.error }}</div>
+  {% elif r.rows %}
+  <table>
+    <thead><tr>{% for c in r.rows[0] %}<th>{{ c.replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+    {% for row in r.rows %}<tr>{% for v in row.values() %}<td>{{ v|show }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  {% else %}<p class="empty">No rows.</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit' if key else 'Add' }} · {{ table.title }}</h1>
+<form class="card form" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for f in table.fields %}
+  {% set v = values.get(f.name, '') %}
+  {% set locked = key and f.name in table.pk %}
+  <label>{{ f.label }}{% if f.required %} *{% endif %}
+    {% if f.kind in ('fk', 'choice') %}
+    <select name="{{ f.name }}" {{ 'required' if f.required }} {{ 'disabled' if locked }}>
+      <option value="">—</option>
+      {% for value, text in options[f.name] %}<option value="{{ value }}" {{ 'selected' if value|string == v }}>{{ text }}</option>{% endfor %}
+    </select>
+    {% elif f.kind == 'textarea' %}<textarea name="{{ f.name }}" rows="3">{{ v }}</textarea>
+    {% else %}
+    <input name="{{ f.name }}" value="{{ v }}"
+      type="{{ {'int': 'number', 'money': 'number', 'date': 'date', 'datetime': 'datetime-local', 'email': 'email'}.get(f.kind, 'text') }}"
+      {% if f.kind == 'money' %}step="0.01" min="0"{% endif %}
+      {% if f.max %}maxlength="{{ f.max }}"{% endif %}
+      {{ 'required' if f.required }} {{ 'disabled' if locked }}>
+    {% endif %}
+    {% if f.hint %}<small>{{ f.hint }}</small>{% endif %}
+  </label>
+  {% endfor %}
+  <div class="buttons"><button>Save</button><a href="{{ url_for('list_rows', slug=slug) }}">Cancel</a></div>
+</form>
+{% endblock %}

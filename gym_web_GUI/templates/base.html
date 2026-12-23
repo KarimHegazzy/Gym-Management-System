@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerFit Gym</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">PowerFit <span>Gym</span></a>
+  <a href="/" class="{{ 'on' if request.path == '/' }}">Dashboard</a>
+  {% for s, t in tables.items() %}
+  <a href="{{ url_for('list_rows', slug=s) }}" class="{{ 'on' if request.path.startswith('/' ~ s ~ '/') }}">{{ t.title }}</a>
+  {% endfor %}
+  <a href="/reports" class="{{ 'on' if request.path == '/reports' }}">Reports</a>
+</nav>
+<main>
+  {% for kind, message in get_flashed_messages(with_categories=true) %}
+  <div class="flash {{ kind }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

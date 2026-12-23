@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  {% for label, value in stats %}<div class="card"><small>{{ label }}</small><strong>{{ value|show }}</strong></div>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>Quick check-in</h2>
+  <form class="inline" method="post" action="/check-in">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="membership_id" required aria-label="Member"><option value="">Member…</option>
+      {% for m in members %}{% set v = m.values()|list %}<option value="{{ v[0] }}">{{ v[1] }} ({{ v[0] }})</option>{% endfor %}</select>
+    <select name="receptionist_id" required aria-label="Receptionist"><option value="">Receptionist…</option>
+      {% for r in receptionists %}{% set v = r.values()|list %}<option value="{{ v[0] }}">{{ v[1] }}</option>{% endfor %}</select>
+    <button>Check in</button>
+  </form>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Inside now</h2>
+    <table>
+      {% for a in inside %}
+      <tr><td>{{ a.member }}</td><td>{{ a.check_in_at|show }}</td><td class="actions">
+        <form method="post" action="/check-out">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="membership_id" value="{{ a.membership_id }}">
+          <input type="hidden" name="check_in_at" value="{{ a.check_in_at.isoformat() }}">
+          <button class="ghost">Check out</button>
+        </form></td></tr>
+      {% else %}<tr><td class="empty">Nobody is checked in.</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h2>Ending in the next 30 days</h2>
+    <table>
+      {% for e in expiring %}<tr><td>{{ e.member }}</td><td>{{ e.plan_name }}</td><td>{{ e.end_date|show }}</td></tr>
+      {% else %}<tr><td class="empty">No subscriptions ending soon.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Money collected by payment method</h2>
+  {% for m in methods %}
+  <div class="bar"><span>{{ m.payment_method }}</span><i><b style="width: {{ (m.total|float / top * 100)|round(1) }}%"></b></i><em>{{ m.total|show }}</em></div>
+  {% endfor %}
+</div>
+{% endblock %}

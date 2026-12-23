@@ -1,0 +1,151 @@
+USE gym_management;
+GO
+
+INSERT INTO Admin (admin_id, first_name, last_name, phone, email)
+VALUES
+    (240001, 'Mahmoud', 'Hassan', '01001234501', 'mahmoud.hassan@powerfit.eg'),
+    (240002, 'Salma', 'Farouk', '01112345602', 'salma.farouk@powerfit.eg'),
+    (240003, 'Karim', 'Abdelrahman', '01223456703', 'karim.abdelrahman@powerfit.eg'),
+    (240004, 'Nourhan', 'Samir', '01554567804', 'nourhan.samir@powerfit.eg'),
+    (240005, 'Tarek', 'Mostafa', '01065678905', 'tarek.mostafa@powerfit.eg');
+
+INSERT INTO Receptionist (receptionist_id, first_name, last_name, phone, email)
+VALUES
+    (200001, 'Heba', 'Adel', '01012340011', 'heba.adel@powerfit.eg'),
+    (200002, 'Omar', 'Khaled', '01123450022', 'omar.khaled@powerfit.eg'),
+    (200003, 'Mona', 'Ibrahim', '01234560033', 'mona.ibrahim@powerfit.eg'),
+    (200004, 'Youssef', 'Nabil', '01545670044', 'youssef.nabil@powerfit.eg'),
+    (200005, 'Dina', 'Ashraf', '01056780055', 'dina.ashraf@powerfit.eg');
+
+INSERT INTO Trainer (trainer_id, admin_id, first_name, last_name, phone, street, city)
+VALUES
+    (230001, 240001, 'Ahmed', 'Salah', '01011112222', '12 El-Nasr Street', 'Cairo'),
+    (230002, 240001, 'Mariam', 'Fathy', '01122223333', '5 Tahrir Street', 'Giza'),
+    (230003, 240002, 'Hossam', 'Taha', '01233334444', '27 Port Said Street', 'Alexandria'),
+    (230004, 240002, 'Rania', 'Magdy', '01544445555', '8 El-Haram Street', 'Giza'),
+    (230005, 240003, 'Mostafa', 'Ragab', '01055556666', '31 El-Geish Street', 'Cairo'),
+    (230006, 240003, 'Laila', 'Mansour', '01166667777', '14 Corniche Road', 'Alexandria');
+
+INSERT INTO Subscription_Plan (subscription_plan_id, admin_id, plan_name, duration_months, price, description)
+VALUES
+    (1, 240001, 'Monthly Basic', 1, 450.00, 'Gym access for one month during open hours'),
+    (2, 240001, 'Quarterly Standard', 3, 1200.00, 'Gym access and group classes for three months'),
+    (3, 240002, 'Semi-Annual Plus', 6, 2200.00, 'Gym access, group classes and one fitness assessment'),
+    (4, 240002, 'Annual Premium', 12, 4000.00, 'Full access, unlimited classes and personal trainer sessions'),
+    (5, 240003, 'Student Monthly', 1, 350.00, 'Discounted monthly plan for students with a valid ID');
+
+INSERT INTO Member (membership_id, trainer_id, receptionist_id, first_name, last_name, phone, street, city, registration_date)
+VALUES
+    (250001, 230001, 200001, 'Ali', 'Hassan', '01010000001', '3 Salah Salem Street', 'Cairo', '2026-01-10'),
+    (250002, 230002, 200002, 'Fatma', 'Ibrahim', '01120000002', '18 El-Tahrir Street', 'Giza', '2026-02-03'),
+    (250003, 230001, 200001, 'Mohamed', 'Sherif', '01230000003', '45 El-Haram Street', 'Giza', '2026-03-15'),
+    (250004, 230004, 200003, 'Nada', 'Ayman', '01540000004', '9 Syria Street', 'Alexandria', '2026-04-20'),
+    (250005, 230003, 200002, 'Youssef', 'Mahmoud', '01050000005', '22 Corniche Road', 'Alexandria', '2026-05-08'),
+    (250006, NULL, 200004, 'Hana', 'Tamer', '01160000006', '7 Makram Ebeid Street', 'Cairo', '2026-06-12'),
+    (250007, 230005, 200003, 'Omar', 'Fawzy', '01270000007', '60 El-Nasr Street', 'Cairo', '2026-08-01'),
+    (250008, NULL, 200005, 'Salma', 'Wael', '01580000008', '15 El-Thawra Street', 'Cairo', '2026-09-18'),
+    (250009, 230006, 200004, 'Karim', 'Nasser', '01090000009', '28 Gamal Abdel Nasser Street', 'Alexandria', '2026-10-05'),
+    (250010, 230004, 200001, 'Laila', 'Hamdy', '01100000010', '6 Gameat El-Dowal Street', 'Giza', '2026-11-22');
+
+INSERT INTO Subscription (subscription_id, membership_id, subscription_plan_id, receptionist_id, start_date, end_date, agreed_price)
+VALUES
+    (100, 250001, 3, 200001, '2026-01-10', '2026-07-09', 2200.00),
+    (101, 250001, 4, 200003, '2026-07-10', '2027-07-09', 3800.00),
+    (102, 250002, 4, 200002, '2026-02-03', '2027-02-02', 4000.00),
+    (103, 250003, 2, 200001, '2026-03-15', '2026-06-14', 1200.00),
+    (104, 250004, 3, 200003, '2026-04-20', '2026-10-19', 2200.00),
+    (105, 250005, 4, 200002, '2026-05-08', '2027-05-07', 4000.00),
+    (106, 250006, 3, 200004, '2026-06-12', '2026-12-11', 2200.00),
+    (107, 250006, 1, 200004, '2026-12-12', '2027-01-11', 450.00),
+    (108, 250007, 3, 200003, '2026-08-01', '2027-01-31', 2200.00),
+    (109, 250008, 2, 200005, '2026-09-18', '2026-12-17', 1200.00),
+    (110, 250009, 2, 200004, '2026-10-05', '2027-01-04', 1100.00),
+    (111, 250010, 5, 200001, '2026-11-22', '2026-12-21', 350.00);
+
+INSERT INTO Payment (subscription_id, payment_no, receptionist_id, amount, payment_date, payment_method)
+VALUES
+    (100, 1, 200001, 2200.00, '2026-01-10', 'Cash'),
+    (101, 1, 200003, 2000.00, '2026-07-10', 'Card'),
+    (101, 2, 200003, 1800.00, '2026-08-10', 'Card'),
+    (102, 1, 200002, 4000.00, '2026-02-03', 'Bank Transfer'),
+    (103, 1, 200001, 1200.00, '2026-03-15', 'Cash'),
+    (104, 1, 200003, 2200.00, '2026-04-20', 'Mobile Wallet'),
+    (105, 1, 200002, 2000.00, '2026-05-08', 'Card'),
+    (105, 2, 200002, 2000.00, '2026-06-08', 'Cash'),
+    (106, 1, 200004, 2200.00, '2026-06-12', 'Cash'),
+    (107, 1, 200004, 450.00, '2026-12-12', 'Mobile Wallet'),
+    (108, 1, 200003, 1500.00, '2026-08-01', 'Card'),
+    (109, 1, 200005, 600.00, '2026-09-18', 'Cash'),
+    (109, 2, 200005, 600.00, '2026-10-18', 'Cash'),
+    (110, 1, 200004, 1100.00, '2026-10-05', 'Bank Transfer'),
+    (111, 1, 200001, 350.00, '2026-11-22', 'Cash');
+
+INSERT INTO Attendance (membership_id, check_in_at, receptionist_id, check_out_at)
+VALUES
+    (250003, '2026-05-20 18:00:00', 200001, '2026-05-20 19:15:00'),
+    (250004, '2026-09-10 17:30:00', 200003, '2026-09-10 18:45:00'),
+    (250001, '2026-12-07 07:05:00', 200001, '2026-12-07 08:20:00'),
+    (250001, '2026-12-08 07:50:00', 200001, '2026-12-08 09:10:00'),
+    (250002, '2026-12-08 07:55:00', 200002, '2026-12-08 09:05:00'),
+    (250002, '2026-12-08 18:30:00', 200002, '2026-12-08 20:00:00'),
+    (250001, '2026-12-09 07:10:00', 200001, '2026-12-09 08:25:00'),
+    (250002, '2026-12-09 18:50:00', 200002, '2026-12-09 20:10:00'),
+    (250009, '2026-12-09 18:55:00', 200004, '2026-12-09 20:05:00'),
+    (250005, '2026-12-09 20:15:00', 200005, '2026-12-09 21:45:00'),
+    (250001, '2026-12-10 17:50:00', 200001, '2026-12-10 19:00:00'),
+    (250002, '2026-12-10 18:25:00', 200002, '2026-12-10 19:55:00'),
+    (250007, '2026-12-10 17:40:00', 200003, '2026-12-10 19:10:00'),
+    (250008, '2026-12-11 19:00:00', 200005, '2026-12-11 20:15:00'),
+    (250009, '2026-12-12 16:30:00', 200004, '2026-12-12 17:50:00'),
+    (250005, '2026-12-12 16:50:00', 200005, '2026-12-12 18:10:00'),
+    (250010, '2026-12-13 09:50:00', 200001, '2026-12-13 11:05:00'),
+    (250006, '2026-12-13 12:10:00', 200004, '2026-12-13 13:20:00'),
+    (250010, '2026-12-13 15:00:00', 200001, '2026-12-13 16:30:00'),
+    (250001, '2026-12-14 07:00:00', 200001, NULL),
+    (250008, '2026-12-14 08:30:00', 200005, '2026-12-14 09:45:00'),
+    (250008, '2026-12-15 19:20:00', 200005, '2026-12-15 20:40:00'),
+    (250001, '2026-12-16 18:20:00', 200001, '2026-12-16 19:20:00');
+
+INSERT INTO Class (class_id, trainer_id, class_name, start_at, duration_minutes, capacity)
+VALUES
+    (1000, 230002, 'Morning Yoga', '2026-12-08 08:00:00', 60, 15),
+    (1001, 230004, 'Zumba Dance', '2026-12-09 19:00:00', 60, 25),
+    (1002, 230001, 'Spinning Cycle', '2026-12-10 18:00:00', 45, 12),
+    (1003, 230005, 'CrossFit WOD', '2026-12-12 17:00:00', 60, 15),
+    (1004, 230006, 'Pilates Core', '2026-12-13 10:00:00', 50, 12),
+    (1005, 230003, 'Boxing Basics', '2026-12-15 19:30:00', 60, 20),
+    (1006, 230001, 'HIIT Burn', '2026-12-16 18:30:00', 40, 20),
+    (1007, 230002, 'Evening Yoga', '2026-12-17 20:00:00', 60, 15);
+
+INSERT INTO Class_Booking (membership_id, class_id, booked_at, booking_status)
+VALUES
+    (250001, 1000, '2026-12-05 09:15:00', 'Attended'),
+    (250002, 1000, '2026-12-06 11:00:00', 'Attended'),
+    (250008, 1000, '2026-12-06 14:20:00', 'No-Show'),
+    (250002, 1001, '2026-12-07 10:30:00', 'Attended'),
+    (250009, 1001, '2026-12-07 12:00:00', 'Attended'),
+    (250010, 1001, '2026-12-08 09:45:00', 'Cancelled'),
+    (250001, 1002, '2026-12-08 08:00:00', 'Attended'),
+    (250007, 1002, '2026-12-08 13:30:00', 'Attended'),
+    (250005, 1003, '2026-12-10 18:10:00', 'Attended'),
+    (250010, 1004, '2026-12-11 16:20:00', 'Attended'),
+    (250008, 1005, '2026-12-12 10:10:00', 'Attended'),
+    (250009, 1005, '2026-12-13 17:30:00', 'No-Show'),
+    (250001, 1006, '2026-12-13 08:45:00', 'Attended'),
+    (250007, 1006, '2026-12-13 19:05:00', 'Cancelled'),
+    (250002, 1007, '2026-12-14 07:30:00', 'Booked');
+
+-- UPDATE with WHERE: raise the Monthly Basic price by 10%
+UPDATE Subscription_Plan
+SET    price = price * 1.10
+WHERE  plan_name = 'Monthly Basic';
+
+-- UPDATE with WHERE: assign trainer 230002 to member 250008
+UPDATE Member
+SET    trainer_id = 230002
+WHERE  membership_id = 250008;
+
+-- DELETE with WHERE: remove cancelled class bookings
+DELETE FROM Class_Booking
+WHERE  booking_status = 'Cancelled';
+GO
